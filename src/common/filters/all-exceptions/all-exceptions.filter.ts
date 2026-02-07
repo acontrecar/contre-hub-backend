@@ -14,14 +14,15 @@ export class AllExceptionsFilter<T> implements ExceptionFilter {
 
     const exceptionResponse = exception instanceof HttpException ? exception.getResponse() : 'Internal server error';
 
-    const message = typeof exceptionResponse === 'string' ? exceptionResponse : 'Unexpected error';
+    const message =
+      typeof exceptionResponse === 'string' ? exceptionResponse : ((exceptionResponse as { message?: string })?.message as string) || 'Unexpected error';
 
     this.logger.error(`🚨 ${request.method} ${request.url} → ${status}`, exception instanceof Error ? exception.stack : '');
 
     response.status(status).json({
       statusCode: status,
+      message: message,
       path: request.url,
-      statusMessage: message,
       data: null,
     });
   }
