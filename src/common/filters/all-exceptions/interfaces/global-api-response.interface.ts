@@ -1,6 +1,6 @@
-export interface GlobalApiResponse<T = any> {
+export interface GlobalApiResponse<T = unknown> {
   path: string;
   statusCode: number;
-  statusMessage: string;
+  message: string;
   data: T;
 }
